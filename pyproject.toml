@@ -18,7 +18,7 @@ Repository = "https://github.com/bmsuisse/jsbox"
 [tool.maturin]
 python-source = "python"
 module-name = "jsbox._jsbox"
-features = ["pyo3/extension-module"]
+features = ["extension-module"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -305,3 +305,21 @@ python -m venv .venv && .venv/bin/pip install maturin pytest pytest-asyncio hypo
 [pyo3]: https://pyo3.rs/
 [pypi]: https://pypi.org/project/jsbox/
 [ci]: https://github.com/bmsuisse/jsbox/actions/workflows/workflow.yml
+
+## Rust
+
+jsbox is also a plain Rust crate with no Python dependency (`cargo add jsbox`):
+
+```rust
+use jsbox::{Options, Runtime, Value};
+
+let rt = Runtime::new(Options::default())?;
+rt.bind_function("add", |args| match args.as_slice() {
+    [Value::Int(a), Value::Int(b)] => Ok(Value::Int(a + b)),
+    _ => Err("bad args".into()),
+})?;
+assert_eq!(rt.eval("add(40, 2)", None)?, Value::Int(42));
+```
+
+`Runtime` is `!Send`: use one per thread. The Python wheel enables the
+`extension-module` feature through maturin; Rust users keep the default features.
